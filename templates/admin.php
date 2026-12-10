@@ -39,7 +39,7 @@ $e = [PluginContext::class, 'e'];
                             </div>
                             <div class="backup-actions">
                                 <a class="backup-btn backup-btn--small" href="<?= $e($plugin->adminUrl('/download/' . $archive['name'])) ?>">Скачать</a>
-                                <form method="post" action="<?= $e($plugin->adminUrl('/delete/' . $archive['name'])) ?>" onsubmit="return confirm('Удалить эту резервную копию?')">
+                                <form method="post" action="<?= $e($plugin->adminUrl('/delete/' . $archive['name'])) ?>" data-mc-confirm="<?= $e('Резервная копия ' . $archive['name'] . '.zip будет удалена безвозвратно.') ?>" data-mc-confirm-title="Удалить резервную копию?" data-mc-confirm-ok="Удалить" data-mc-confirm-danger onsubmit="return window.Motorchk &amp;&amp; Motorchk.confirm ? true : confirm(this.dataset.mcConfirm)">
                                     <?= $plugin->csrfField() ?>
                                     <button class="backup-btn backup-btn--small backup-btn--danger" type="submit">Удалить</button>
                                 </form>
